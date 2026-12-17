@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.1.2
+
+Valheim 1.0.32 compatability.
+
+### Toggles
+
+- <b>`Drop Materials`</b> - Updated method parameters.
+
 ## Version 1.1.1
 
 Valheim 1.0.21 compatability.

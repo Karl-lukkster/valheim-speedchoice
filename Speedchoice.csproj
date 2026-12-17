@@ -63,10 +63,16 @@
 
   <Target Name="Copy" AfterTargets="PostBuildEvent">
     <Exec Command="$(SolutionDir)/utils/pdb2mdb.exe $(TargetPath)" />
-	<Exec Command="if not exist &quot;$(SolutionDir)/Package/plugins&quot; mkdir &quot;$(SolutionDir)/Package/plugins&quot;" />
+    <Exec Command="if not exist &quot;$(SolutionDir)/Package/plugins&quot; mkdir &quot;$(SolutionDir)/Package/plugins&quot;" />
     <Exec Command="xcopy /F /Y &quot;$(TargetDir)/$(TargetFileName)&quot; &quot;$(SolutionDir)/Package/plugins&quot;" />
+    <Exec Command="if not exist &quot;$(ValheimPath)/BepInEx/Plugins&quot; mkdir &quot;$(ValheimPath)/BepInEx/Plugins&quot;" />
     <Exec Command="xcopy /F /Y &quot;$(TargetDir)/$(TargetFileName)&quot; &quot;$(ValheimPath)/BepInEx/Plugins&quot;" />
     <Exec Command="xcopy /F /Y &quot;$(TargetDir)/$(TargetFileName).mdb&quot; &quot;$(ValheimPath)/BepInEx/Plugins&quot;" />
+  </Target>
+
+  <Target Name="DeepClean" AfterTargets="Clean">
+    <RemoveDir Directories="$(BaseOutputPath)" />
+    <RemoveDir Directories="$(BaseIntermediateOutputPath)" />
   </Target>
 
 </Project>
